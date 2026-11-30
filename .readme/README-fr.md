@@ -231,6 +231,12 @@ Les plans et l'avancement du plugin sont tenus sous forme de liste cochable dans
 
 ******
 
+#### v2.1.2
+
+_2026/12/01_
+
+- `Correctif` Lorsque l'apparence du plugin diffère de celle du système (par exemple un système clair et le plugin qui suit un AutoJs6 sombre), un démarrage à froid affichait d'abord le mode et la langue du système, puis basculait vers ceux du plugin. Le plugin retient désormais la dernière langue, le dernier mode et la dernière couleur de thème d'AutoJs6, si bien que le premier écran d'un démarrage à froid les utilise déjà; sur Android 12 et versions ultérieures, il indique aussi son apparence au système, si bien qu'à partir du deuxième lancement après l'installation l'écran de démarrage l'utilise d'emblée (sur Android 11 et versions antérieures, l'écran de démarrage suit toujours le système)
+
 #### v2.1.1
 
 _2026/11/20_
@@ -247,14 +253,6 @@ _2026/11/20_
 _2026/10/21_
 
 - `Fonctionnalité` Les applications signées indépendamment utilisent leurs propres identifiants explicites, les comptes enregistrés et la surveillance en arrière-plan restent protégés par la signature hôte
-
-#### v2.0.1
-
-_2026/10/16_
-
-- `Correctif` Dans l'interface en arabe, 3-Stamp Mail ne s'affiche plus à l'envers sous la forme Stamp Mail-3
-- `Amélioration` Les icônes du centre de plugins utilisent les tailles, positions, images claires et sombres et fonds circulaires réglés dans Icon Studio, avec les sources et paramètres permettant de les reproduire
-- `Amélioration` Les icônes des informations d'application Android utilisent les illustrations et les fonds clairs et sombres d'Icon Studio, en conservant les images transparentes du centre de plugins et les choix du lanceur
 
 ##### Pour plus d'historique des versions
 

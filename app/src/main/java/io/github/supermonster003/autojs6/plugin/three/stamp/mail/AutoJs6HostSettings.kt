@@ -47,6 +47,73 @@ internal data class AutoJs6HostSettingsResult(
             availability == AutoJs6HostAvailability.DISABLED
 }
 
+/**
+ * The last host snapshot stored for the next process: a cache, not a user choice, so neither a
+ * settings export nor a backup lists it. Pure JVM apart from the preferences.
+ */
+internal object AutoJs6HostSettingsCopy {
+    const val FILE = "host-appearance"
+    private const val KEY_VERSION_CODE = "versionCode"
+    private const val KEY_VERSION_NAME = "versionName"
+    private const val KEY_PRIMARY = "primary"
+    private const val KEY_PRIMARY_DARK = "primaryDark"
+    private const val KEY_ACCENT = "accent"
+    private const val KEY_DARK_MODE_POLICY = "darkModePolicy"
+    private const val KEY_DARK = "dark"
+    private const val KEY_LANGUAGE = "language"
+    private const val KEY_RESOLVED_LANGUAGE = "resolvedLanguage"
+
+    /** The preference entries of [snapshot]: Long, Int, Boolean or String values. */
+    fun entries(snapshot: AutoJs6HostSettingsSnapshot): Map<String, Any> = linkedMapOf(
+        KEY_VERSION_CODE to snapshot.hostVersionCode,
+        KEY_VERSION_NAME to snapshot.hostVersionName,
+        KEY_PRIMARY to snapshot.themeColorPrimary,
+        KEY_PRIMARY_DARK to snapshot.themeColorPrimaryDark,
+        KEY_ACCENT to snapshot.themeColorAccent,
+        KEY_DARK_MODE_POLICY to snapshot.darkModePolicy.name,
+        KEY_DARK to snapshot.darkModeActive,
+        KEY_LANGUAGE to snapshot.languageTag,
+        KEY_RESOLVED_LANGUAGE to snapshot.resolvedLanguageTag,
+    )
+
+    /** The stored copy, or null when a part is missing or malformed. */
+    fun fromStored(values: Map<String, *>): AutoJs6HostSettingsSnapshot? {
+        val policy = (values[KEY_DARK_MODE_POLICY] as? String)
+            ?.let { name -> AutoJs6DarkModePolicy.entries.firstOrNull { it.name == name } } ?: return null
+        return AutoJs6HostSettingsSnapshot(
+            hostVersionCode = values[KEY_VERSION_CODE] as? Long ?: return null,
+            hostVersionName = values[KEY_VERSION_NAME] as? String ?: return null,
+            themeColorPrimary = values[KEY_PRIMARY] as? Int ?: return null,
+            themeColorPrimaryDark = values[KEY_PRIMARY_DARK] as? Int ?: return null,
+            themeColorAccent = values[KEY_ACCENT] as? Int ?: return null,
+            darkModePolicy = policy,
+            darkModeActive = values[KEY_DARK] as? Boolean ?: return null,
+            languageTag = values[KEY_LANGUAGE] as? String ?: return null,
+            resolvedLanguageTag = values[KEY_RESOLVED_LANGUAGE] as? String ?: return null,
+        )
+    }
+
+    fun load(context: Context): AutoJs6HostSettingsSnapshot? =
+        runCatching { fromStored(preferences(context).all) }.getOrNull()
+
+    /** Stores [snapshot]; null clears the copy, so a missing host falls back to the system. */
+    fun store(context: Context, snapshot: AutoJs6HostSettingsSnapshot?) {
+        val editor = preferences(context).edit().clear()
+        snapshot?.let(::entries)?.forEach { (key, value) ->
+            when (value) {
+                is Long -> editor.putLong(key, value)
+                is Int -> editor.putInt(key, value)
+                is Boolean -> editor.putBoolean(key, value)
+                else -> editor.putString(key, value.toString())
+            }
+        }
+        editor.apply()
+    }
+
+    private fun preferences(context: Context) =
+        (context.applicationContext ?: context).getSharedPreferences(FILE, Context.MODE_PRIVATE)
+}
+
 /** Client for AutoJs6's versioned, read-only official-plugin settings contract. */
 internal object AutoJs6HostSettingsClient {
     private val settingsUri = Uri.parse(AutoJs6HostSettingsContract.CONTENT_URI)
@@ -55,7 +122,10 @@ internal object AutoJs6HostSettingsClient {
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private val listeners = java.util.concurrent.CopyOnWriteArraySet<() -> Unit>()
     private val lock = Any()
-    @Volatile private var cached = AutoJs6HostSettingsResult(AutoJs6HostAvailability.CONTRACT_UNAVAILABLE)
+    @Volatile private var cached: AutoJs6HostSettingsResult? = null
+
+    /** Replaced by instrumentation only. */
+    @Volatile internal var reader: (Context) -> AutoJs6HostSettingsResult = ::queryBlocking
     private var inFlight = false
     private var again = false
     private var generation = 0L
@@ -65,7 +135,19 @@ internal object AutoJs6HostSettingsClient {
     /** Cache-only on the calling thread. Package lookup, acquisition and Binder IPC run on worker. */
     fun query(context: Context): AutoJs6HostSettingsResult {
         refresh(context)
-        return cached
+        return current(context)
+    }
+
+    /**
+     * Before the first read of a process this is the copy the previous process stored, so a cold
+     * start draws its first frame in the last AutoJs6 language, night mode and theme and the read
+     * only recreates the screen when AutoJs6 changed meanwhile.
+     */
+    private fun current(context: Context): AutoJs6HostSettingsResult = cached ?: synchronized(lock) {
+        cached ?: AutoJs6HostSettingsCopy.load(context).let { copy ->
+            if (copy == null) AutoJs6HostSettingsResult(AutoJs6HostAvailability.CONTRACT_UNAVAILABLE)
+            else AutoJs6HostSettingsResult(AutoJs6HostAvailability.AVAILABLE, copy)
+        }.also { cached = it }
     }
 
     fun addListener(listener: () -> Unit) { listeners += listener }
@@ -88,15 +170,17 @@ internal object AutoJs6HostSettingsClient {
             ++generation
         }
         worker.execute {
-            val fresh = runCatching { queryBlocking(app) }.getOrElse {
+            val previous = current(app)
+            val fresh = runCatching { reader(app) }.getOrElse {
                 AutoJs6HostSettingsResult(AutoJs6HostAvailability.CONTRACT_UNAVAILABLE)
             }
             var changed = false
             val callbacks = mutableListOf<() -> Unit>()
             val repeat = synchronized(lock) {
                 if (request == generation) {
-                    changed = cached != fresh
+                    changed = previous != fresh
                     cached = fresh // An unavailable host clears the prior snapshot; never overwrite local choices.
+                    if (changed) AutoJs6HostSettingsCopy.store(app, fresh.snapshot)
                     callbacks += completions
                     completions.clear()
                 }

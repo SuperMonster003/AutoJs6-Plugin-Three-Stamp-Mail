@@ -2,7 +2,9 @@ package io.github.supermonster003.autojs6.plugin.three.stamp.mail
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.content.ComponentCallbacks
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
@@ -58,21 +60,29 @@ internal object ApplicationSettingsResolver {
 }
 
 internal object AppConfiguration {
+    /**
+     * The night mode the screens are drawn with. The system's is the one of the process: while a
+     * recorded mode is being replaced, the configuration of an Activity can still carry the old one.
+     */
+    fun dark(resolved: ResolvedApplicationSettings): Boolean {
+        val systemDark = Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
+            Configuration.UI_MODE_NIGHT_YES
+        val host = resolved.hostResult?.snapshot
+        if (resolved.settings.darkMode != AppDarkMode.FOLLOW_AUTOJS6 || host == null) {
+            return AppSettingsPolicy.resolveDarkMode(resolved.settings.darkMode, systemDark)
+        }
+        return when (host.darkModePolicy) {
+            AutoJs6DarkModePolicy.FOLLOW_SYSTEM -> systemDark
+            AutoJs6DarkModePolicy.LIGHT -> false
+            AutoJs6DarkModePolicy.DARK -> true
+        }
+    }
+
     fun wrap(base: Context, resolved: ResolvedApplicationSettings = ApplicationSettingsResolver.resolve(base)): Context {
         val settings = resolved.settings
         val host = resolved.hostResult?.snapshot
         val configuration = Configuration(base.resources.configuration)
-        val systemDark = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
-            Configuration.UI_MODE_NIGHT_YES
-        val resolvedDark = if (settings.darkMode == AppDarkMode.FOLLOW_AUTOJS6 && host != null) {
-            when (host.darkModePolicy) {
-                AutoJs6DarkModePolicy.FOLLOW_SYSTEM -> systemDark
-                AutoJs6DarkModePolicy.LIGHT -> false
-                AutoJs6DarkModePolicy.DARK -> true
-            }
-        } else {
-            AppSettingsPolicy.resolveDarkMode(settings.darkMode, systemDark)
-        }
+        val resolvedDark = dark(resolved)
         configuration.uiMode = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or
             if (resolvedDark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
 
@@ -286,14 +296,29 @@ abstract class ConfiguredActivity : AppCompatActivity() {
     private var interactionStarted = false
     private var attachedSettings: ResolvedApplicationSettings? = null
     private var attachedHostSignature: Int? = null
+    private var attachedDark = false
+    private val processConfiguration = object : ComponentCallbacks {
+        /**
+         * The process can get its new night mode after a screen was recreated for it, with no further
+         * callback to the screen.
+         */
+        override fun onConfigurationChanged(newConfig: Configuration) {
+            if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) refreshCreatedAppearance()
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun onLowMemory() = Unit
+    }
     private val hostAppearanceListener: () -> Unit = {
         if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) refreshCreatedAppearance()
     }
 
     override fun attachBaseContext(newBase: Context) {
+        ApplicationNightModeSync.sync(newBase)
         val resolved = ApplicationSettingsResolver.resolve(newBase)
         attachedSettings = resolved
-        attachedHostSignature = hostAppearanceSignature(resolved.settings, resolved.hostResult?.snapshot, newBase.resources.configuration)
+        attachedHostSignature = hostAppearanceSignature(resolved.settings, resolved.hostResult?.snapshot, Resources.getSystem().configuration)
+        attachedDark = AppConfiguration.dark(resolved)
         val configuredBase = AppConfiguration.wrap(newBase, resolved)
         val configuredNightMode = configuredBase.resources.configuration.uiMode and
             Configuration.UI_MODE_NIGHT_MASK
@@ -322,11 +347,19 @@ abstract class ConfiguredActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         AutoJs6HostSettingsClient.addListener(hostAppearanceListener)
+        applicationContext.registerComponentCallbacks(processConfiguration)
     }
 
     override fun onStop() {
         AutoJs6HostSettingsClient.removeListener(hostAppearanceListener)
+        applicationContext.unregisterComponentCallbacks(processConfiguration)
         super.onStop()
+    }
+
+    /** A changed appearance reaches the system before the relaunch, so both land together. */
+    override fun recreate() {
+        ApplicationNightModeSync.sync(this)
+        super.recreate()
     }
 
     override fun onUserInteraction() {
@@ -347,7 +380,7 @@ abstract class ConfiguredActivity : AppCompatActivity() {
             settings.darkMode == AppDarkMode.FOLLOW_AUTOJS6 || settings.language == AppLanguage.FOLLOW_AUTOJS6
         if (!follows) return null
         return hostAppearanceSignature(settings, AutoJs6HostSettingsClient.query(this).snapshot,
-            applicationContext.resources.configuration)
+            Resources.getSystem().configuration)
     }
 
     private fun hostAppearanceSignature(settings: ApplicationSettings, host: AutoJs6HostSettingsSnapshot?, system: Configuration): Int? {
@@ -371,7 +404,10 @@ abstract class ConfiguredActivity : AppCompatActivity() {
     private fun refreshCreatedAppearance() {
         if (recreationRequested || isFinishing || isDestroyed) return
         val localChanged = ApplicationSettingsStore(this).revision() != appliedSettingsRevision
-        val hostChanged = currentHostAppearanceSignature() != appliedHostAppearanceSignature
+        // A process started under a recorded night mode sees that mode as the system's, so AutoJs6
+        // beginning to follow the system looks like no change until the new mode is recorded.
+        val hostChanged = currentHostAppearanceSignature() != appliedHostAppearanceSignature ||
+            ApplicationNightModeSync.pending(this) || AppConfiguration.dark(ApplicationSettingsResolver.resolve(this)) != attachedDark
         if (localChanged || (hostChanged && !interactionStarted && presentedDialog?.isShowing != true)) {
             recreationRequested = true
             recreate()
