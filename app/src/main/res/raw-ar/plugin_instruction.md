@@ -57,4 +57,4 @@ watch.on('message', m => console.log(m.subject, m.text));
 
 تأكد من تثبيت هذه الإضافة وتفعيلها في "مركز الإضافات" في AutoJs6, ثم أعد تشغيل السكربت; لا حاجة إلى إعادة تشغيل AutoJs6.
 
-راجع [وثائق AutoJs6 > Mail](https://docs.autojs6.com/#/mail) لجميع الدوال والخيارات, و[صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail) لإعداد المزودين والمزيد.
+راجع [وثائق AutoJs6 > Mail](https://supermonster003.github.io/AutoJs6-Documentation/#/mail) لجميع الدوال والخيارات, و[صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail) لإعداد المزودين والمزيد.

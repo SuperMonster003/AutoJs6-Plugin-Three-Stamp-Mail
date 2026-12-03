@@ -57,4 +57,4 @@ Android는 화면이 꺼지고 얼마 지나면 백그라운드 앱의 네트워
 
 이 플러그인이 설치되어 있고 AutoJs6의 "플러그인 센터"에서 활성화되어 있는지 확인한 뒤 스크립트를 다시 실행하세요. AutoJs6를 다시 시작할 필요는 없습니다.
 
-모든 메서드와 옵션은 [AutoJs6 문서 > Mail](https://docs.autojs6.com/#/mail)을, 메일 서비스별 설정 방법 등은 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail)를 참고하세요.
+모든 메서드와 옵션은 [AutoJs6 문서 > Mail](https://supermonster003.github.io/AutoJs6-Documentation/#/mail)을, 메일 서비스별 설정 방법 등은 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail)를 참고하세요.

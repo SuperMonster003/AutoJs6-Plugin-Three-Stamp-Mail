@@ -57,4 +57,4 @@ Android は画面がオフになってしばらくするとバックグラウン
 
 このプラグインがインストールされ, AutoJs6 の "プラグインセンター" で有効になっていることを確認してから, スクリプトを再実行してください. AutoJs6 の再起動は不要です.
 
-すべてのメソッドとオプションは [AutoJs6 ドキュメント > Mail](https://docs.autojs6.com/#/mail) を, 各メールサービスの設定方法などは [プロジェクトのページ](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail) を参照してください.
+すべてのメソッドとオプションは [AutoJs6 ドキュメント > Mail](https://supermonster003.github.io/AutoJs6-Documentation/#/mail) を, 各メールサービスの設定方法などは [プロジェクトのページ](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail) を参照してください.

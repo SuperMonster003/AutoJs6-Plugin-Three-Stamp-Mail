@@ -57,4 +57,4 @@ Android freezes the network of background apps a while after the screen turns of
 
 Make sure this plugin is installed and enabled in AutoJs6's "Plugin center", then run the script again; there is no need to restart AutoJs6.
 
-See [AutoJs6 docs > Mail](https://docs.autojs6.com/#/mail) for all methods and options, and the [project home page](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail) for provider setup and more.
+See [AutoJs6 docs > Mail](https://supermonster003.github.io/AutoJs6-Documentation/#/mail) for all methods and options, and the [project home page](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail) for provider setup and more.

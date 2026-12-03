@@ -57,4 +57,4 @@ Android gèle le réseau des applications en arrière-plan quelque temps après 
 
 Vérifiez que ce plugin est installé et activé dans le "Centre des plugins" d'AutoJs6, puis relancez le script; inutile de redémarrer AutoJs6.
 
-Consultez [la documentation AutoJs6 > Mail](https://docs.autojs6.com/#/mail) pour toutes les méthodes et options, et la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail) pour la configuration des fournisseurs et plus encore.
+Consultez [la documentation AutoJs6 > Mail](https://supermonster003.github.io/AutoJs6-Documentation/#/mail) pour toutes les méthodes et options, et la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail) pour la configuration des fournisseurs et plus encore.

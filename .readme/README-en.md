@@ -53,7 +53,7 @@ All mail traffic stays inside the plugin process. AutoJs6 discovers the plugin t
 
 ******
 
-Email operations, saved accounts, background watches and Google/Microsoft browser sign-in. Requires AutoJs6 6.8.0 build 5316 or later. See the [mail API documentation](https://docs.autojs6.com/#/mail).
+Email operations, saved accounts, background watches and Google/Microsoft browser sign-in. Requires AutoJs6 6.8.0 build 5316 or later. See the [mail API documentation](https://supermonster003.github.io/AutoJs6-Documentation/#/mail).
 
 ******
 
@@ -103,7 +103,7 @@ Every provider needs IMAP (or POP3) and SMTP turned on in its web settings first
 - iCloud (`icloud`): generate an app-specific password in the Apple account; there is no POP3 service.
 - Yahoo (`yahoo`) and Aliyun personal mail (`aliyun`): generate an app password or authorization code; these two presets follow the public documentation and are unverified because the project has no test account.
 
-Other servers leave `provider` out and give `host`, `port` and `tls` (`ssl`, `starttls` or `none`) for `imap` (or `pop3`) and `smtp`; any field of a preset can be overridden as well. All options are described in [MailAccountOptions](https://docs.autojs6.com/#/mailAccountOptionsType), and `mail.providers.list()` shows the built-in presets.
+Other servers leave `provider` out and give `host`, `port` and `tls` (`ssl`, `starttls` or `none`) for `imap` (or `pop3`) and `smtp`; any field of a preset can be overridden as well. All options are described in [MailAccountOptions](https://supermonster003.github.io/AutoJs6-Documentation/#/mailAccountOptionsType), and `mail.providers.list()` shows the built-in presets.
 
 ******
 
@@ -335,7 +335,7 @@ Thanks to [Eclipse Angus Mail](https://eclipse-ee4j.github.io/angus-mail/), Jaka
 ******
 
 - AutoJs6 project: https://github.com/SuperMonster003/AutoJs6
-- AutoJs6 documentation: https://docs.autojs6.com
-- Mail module documentation: https://docs.autojs6.com/#/mail
+- AutoJs6 documentation: https://supermonster003.github.io/AutoJs6-Documentation
+- Mail module documentation: https://supermonster003.github.io/AutoJs6-Documentation/#/mail
 - Eclipse Angus Mail: https://eclipse-ee4j.github.io/angus-mail/
 - Third-party notices: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/blob/master/THIRD_PARTY_NOTICES.md

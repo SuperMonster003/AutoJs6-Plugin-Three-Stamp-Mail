@@ -57,4 +57,4 @@ Android через некоторое время после выключения
 
 Убедитесь, что плагин установлен и включён в разделе "Центр плагинов" AutoJs6, затем снова запустите скрипт; перезапускать AutoJs6 не нужно.
 
-Все методы и параметры описаны в [документации AutoJs6 > Mail](https://docs.autojs6.com/#/mail), настройка почтовых сервисов и другие сведения - на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail).
+Все методы и параметры описаны в [документации AutoJs6 > Mail](https://supermonster003.github.io/AutoJs6-Documentation/#/mail), настройка почтовых сервисов и другие сведения - на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail).

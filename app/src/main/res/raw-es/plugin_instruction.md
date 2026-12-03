@@ -57,4 +57,4 @@ Android congela la red de las aplicaciones en segundo plano un tiempo después d
 
 Comprueba que este plugin está instalado y activado en el "Centro de plugins" de AutoJs6 y vuelve a ejecutar el script; no hace falta reiniciar AutoJs6.
 
-Consulta [la documentación de AutoJs6 > Mail](https://docs.autojs6.com/#/mail) para todos los métodos y opciones, y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail) para configurar los proveedores y más.
+Consulta [la documentación de AutoJs6 > Mail](https://supermonster003.github.io/AutoJs6-Documentation/#/mail) para todos los métodos y opciones, y la [página del proyecto](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail) para configurar los proveedores y más.

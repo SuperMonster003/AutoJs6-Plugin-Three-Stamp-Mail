@@ -53,7 +53,7 @@
 
 ******
 
-عمليات البريد والحسابات المحفوظة والمراقبة في الخلفية وتسجيل الدخول إلى Google/Microsoft عبر المتصفح. يتطلب AutoJs6 6.8.0 build 5316 أو أحدث. [وثائق mail API](https://docs.autojs6.com/#/mail).
+عمليات البريد والحسابات المحفوظة والمراقبة في الخلفية وتسجيل الدخول إلى Google/Microsoft عبر المتصفح. يتطلب AutoJs6 6.8.0 build 5316 أو أحدث. [وثائق mail API](https://supermonster003.github.io/AutoJs6-Documentation/#/mail).
 
 ******
 
@@ -103,7 +103,7 @@
 - iCloud (`icloud`): أنشئ كلمة مرور خاصة بالتطبيق في حساب Apple; لا توجد خدمة POP3.
 - Yahoo (`yahoo`) وبريد Aliyun الشخصي (`aliyun`): أنشئ كلمة مرور تطبيق أو رمز تفويض; يتبع هذان الإعدادان المسبقان التوثيق العام ولم يتم التحقق منهما لأن المشروع لا يملك حساب اختبار.
 
-للخوادم الأخرى يترك `provider` فارغا وتحدد `host` و `port` و `tls` (`ssl` أو `starttls` أو `none`) لكل من `imap` (أو `pop3`) و `smtp`; ويمكن أيضا استبدال أي حقل من حقول الإعداد المسبق. جميع الخيارات موصوفة في [MailAccountOptions](https://docs.autojs6.com/#/mailAccountOptionsType), ويعرض `mail.providers.list()` الإعدادات المسبقة المدمجة.
+للخوادم الأخرى يترك `provider` فارغا وتحدد `host` و `port` و `tls` (`ssl` أو `starttls` أو `none`) لكل من `imap` (أو `pop3`) و `smtp`; ويمكن أيضا استبدال أي حقل من حقول الإعداد المسبق. جميع الخيارات موصوفة في [MailAccountOptions](https://supermonster003.github.io/AutoJs6-Documentation/#/mailAccountOptionsType), ويعرض `mail.providers.list()` الإعدادات المسبقة المدمجة.
 
 ******
 
@@ -335,7 +335,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - مشروع AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- توثيق AutoJs6: https://docs.autojs6.com
-- توثيق وحدة البريد: https://docs.autojs6.com/#/mail
+- توثيق AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- توثيق وحدة البريد: https://supermonster003.github.io/AutoJs6-Documentation/#/mail
 - Eclipse Angus Mail: https://eclipse-ee4j.github.io/angus-mail/
 - إشعارات الجهات الخارجية: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/blob/master/THIRD_PARTY_NOTICES.md

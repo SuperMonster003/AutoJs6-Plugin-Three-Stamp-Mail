@@ -53,7 +53,7 @@
 
 ******
 
-支持邮件操作, 保存账户, 后台守望与 Google/Microsoft 浏览器登录. 需要 AutoJs6 6.8.0 build 5316 或更高版本. 脚本用法见 [mail API 文档](https://docs.autojs6.com/#/mail).
+支持邮件操作, 保存账户, 后台守望与 Google/Microsoft 浏览器登录. 需要 AutoJs6 6.8.0 build 5316 或更高版本. 脚本用法见 [mail API 文档](https://supermonster003.github.io/AutoJs6-Documentation/#/mail).
 
 ******
 
@@ -103,7 +103,7 @@
 - iCloud (`icloud`): 在 Apple 账户中生成 App 专用密码; 没有 POP3 服务.
 - Yahoo (`yahoo`) 与阿里云个人邮箱 (`aliyun`): 生成应用密码或授权码; 这两个预设按公开文档编写, 项目没有可用的测试账户, 未经核实.
 
-其他服务器不填 `provider`, 而是给出 `imap` (或 `pop3`) 与 `smtp` 的 `host`, `port` 与 `tls` (`ssl`, `starttls` 或 `none`); 预设的任何字段也都可以覆盖. 全部选项见 [MailAccountOptions](https://docs.autojs6.com/#/mailAccountOptionsType), 内置预设可用 `mail.providers.list()` 查看.
+其他服务器不填 `provider`, 而是给出 `imap` (或 `pop3`) 与 `smtp` 的 `host`, `port` 与 `tls` (`ssl`, `starttls` 或 `none`); 预设的任何字段也都可以覆盖. 全部选项见 [MailAccountOptions](https://supermonster003.github.io/AutoJs6-Documentation/#/mailAccountOptionsType), 内置预设可用 `mail.providers.list()` 查看.
 
 ******
 
@@ -335,7 +335,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - AutoJs6 项目: https://github.com/SuperMonster003/AutoJs6
-- AutoJs6 文档: https://docs.autojs6.com
-- 邮件模块文档: https://docs.autojs6.com/#/mail
+- AutoJs6 文档: https://supermonster003.github.io/AutoJs6-Documentation
+- 邮件模块文档: https://supermonster003.github.io/AutoJs6-Documentation/#/mail
 - Eclipse Angus Mail: https://eclipse-ee4j.github.io/angus-mail/
 - 第三方声明: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/blob/master/THIRD_PARTY_NOTICES.md

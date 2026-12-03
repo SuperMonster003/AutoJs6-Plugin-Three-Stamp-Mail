@@ -53,7 +53,7 @@ Todo el trafico de correo permanece dentro del proceso del plugin. AutoJs6 descu
 
 ******
 
-Operaciones de correo, cuentas guardadas, vigilancia en segundo plano e inicio de sesión de Google/Microsoft en el navegador. Requiere AutoJs6 6.8.0 build 5316 o posterior. [Documentación de la API mail](https://docs.autojs6.com/#/mail).
+Operaciones de correo, cuentas guardadas, vigilancia en segundo plano e inicio de sesión de Google/Microsoft en el navegador. Requiere AutoJs6 6.8.0 build 5316 o posterior. [Documentación de la API mail](https://supermonster003.github.io/AutoJs6-Documentation/#/mail).
 
 ******
 
@@ -103,7 +103,7 @@ Todo proveedor necesita primero IMAP (o POP3) y SMTP activados en sus ajustes we
 - iCloud (`icloud`): genera una contraseña específica de aplicación en la cuenta de Apple; no hay servicio POP3.
 - Yahoo (`yahoo`) y el correo personal de Aliyun (`aliyun`): genera una contraseña de aplicación o un código de autorización; estos dos preajustes siguen la documentación pública y no están verificados porque el proyecto no dispone de cuenta de prueba.
 
-Para otros servidores se omite `provider` y se indican `host`, `port` y `tls` (`ssl`, `starttls` o `none`) de `imap` (o `pop3`) y `smtp`; cualquier campo de un preajuste también puede sobrescribirse. Todas las opciones se describen en [MailAccountOptions](https://docs.autojs6.com/#/mailAccountOptionsType), y `mail.providers.list()` muestra los preajustes integrados.
+Para otros servidores se omite `provider` y se indican `host`, `port` y `tls` (`ssl`, `starttls` o `none`) de `imap` (o `pop3`) y `smtp`; cualquier campo de un preajuste también puede sobrescribirse. Todas las opciones se describen en [MailAccountOptions](https://supermonster003.github.io/AutoJs6-Documentation/#/mailAccountOptionsType), y `mail.providers.list()` muestra los preajustes integrados.
 
 ******
 
@@ -335,7 +335,7 @@ Gracias a los desarrolladores de [Eclipse Angus Mail](https://eclipse-ee4j.githu
 ******
 
 - Proyecto AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- Documentación de AutoJs6: https://docs.autojs6.com
-- Documentación del módulo de correo: https://docs.autojs6.com/#/mail
+- Documentación de AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- Documentación del módulo de correo: https://supermonster003.github.io/AutoJs6-Documentation/#/mail
 - Eclipse Angus Mail: https://eclipse-ee4j.github.io/angus-mail/
 - Avisos de terceros: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/blob/master/THIRD_PARTY_NOTICES.md

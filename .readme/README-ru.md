@@ -53,7 +53,7 @@
 
 ******
 
-Почтовые операции, сохранённые учётные записи, фоновое наблюдение и вход Google/Microsoft через браузер. Требуется AutoJs6 6.8.0 build 5316 или новее. [Документация API mail](https://docs.autojs6.com/#/mail).
+Почтовые операции, сохранённые учётные записи, фоновое наблюдение и вход Google/Microsoft через браузер. Требуется AutoJs6 6.8.0 build 5316 или новее. [Документация API mail](https://supermonster003.github.io/AutoJs6-Documentation/#/mail).
 
 ******
 
@@ -103,7 +103,7 @@
 - iCloud (`icloud`): создайте пароль для приложения в учетной записи Apple; службы POP3 нет.
 - Yahoo (`yahoo`) и личная почта Aliyun (`aliyun`): создайте пароль приложения или код авторизации; эти две предустановки составлены по открытой документации и не проверены, так как у проекта нет тестовой учетной записи.
 
-Для других серверов `provider` не указывается, а для `imap` (или `pop3`) и `smtp` задаются `host`, `port` и `tls` (`ssl`, `starttls` или `none`); любое поле предустановки также можно переопределить. Все параметры описаны в [MailAccountOptions](https://docs.autojs6.com/#/mailAccountOptionsType), встроенные предустановки показывает `mail.providers.list()`.
+Для других серверов `provider` не указывается, а для `imap` (или `pop3`) и `smtp` задаются `host`, `port` и `tls` (`ssl`, `starttls` или `none`); любое поле предустановки также можно переопределить. Все параметры описаны в [MailAccountOptions](https://supermonster003.github.io/AutoJs6-Documentation/#/mailAccountOptionsType), встроенные предустановки показывает `mail.providers.list()`.
 
 ******
 
@@ -335,7 +335,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - Проект AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- Документация AutoJs6: https://docs.autojs6.com
-- Документация почтового модуля: https://docs.autojs6.com/#/mail
+- Документация AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- Документация почтового модуля: https://supermonster003.github.io/AutoJs6-Documentation/#/mail
 - Eclipse Angus Mail: https://eclipse-ee4j.github.io/angus-mail/
 - Уведомления о сторонних компонентах: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/blob/master/THIRD_PARTY_NOTICES.md

@@ -57,4 +57,4 @@ Android 會在熄屏一段時間後凍結背景應用程式的網絡. 在 "設�
 
 確認本插件已安裝, 並在 AutoJs6 的 "插件中心" 中處於啟用狀態, 然後重新運行腳本, 無需重新啟動 AutoJs6.
 
-全部方法與選項見 [AutoJs6 文檔 > 郵件](https://docs.autojs6.com/#/mail), 各服務商的設定方法與其他資訊見 [項目主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail).
+全部方法與選項見 [AutoJs6 文檔 > 郵件](https://supermonster003.github.io/AutoJs6-Documentation/#/mail), 各服務商的設定方法與其他資訊見 [項目主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail).

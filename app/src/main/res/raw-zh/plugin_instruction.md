@@ -57,4 +57,4 @@ Android 会在息屏一段时间后冻结后台应用的网络. 在 "设置" > "
 
 确认本插件已安装, 并在 AutoJs6 的 "插件中心" 中处于启用状态, 然后重新运行脚本, 无需重启 AutoJs6.
 
-全部方法与选项见 [AutoJs6 文档 > 邮件](https://docs.autojs6.com/#/mail), 各服务商的设置方法与其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail).
+全部方法与选项见 [AutoJs6 文档 > 邮件](https://supermonster003.github.io/AutoJs6-Documentation/#/mail), 各服务商的设置方法与其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail).

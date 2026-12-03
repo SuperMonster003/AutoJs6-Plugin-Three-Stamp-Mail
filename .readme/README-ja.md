@@ -53,7 +53,7 @@
 
 ******
 
-メール操作, アカウント保存, バックグラウンド監視, Google/Microsoft のブラウザログインに対応します. AutoJs6 6.8.0 build 5316 以降が必要です. [mail API ドキュメント](https://docs.autojs6.com/#/mail).
+メール操作, アカウント保存, バックグラウンド監視, Google/Microsoft のブラウザログインに対応します. AutoJs6 6.8.0 build 5316 以降が必要です. [mail API ドキュメント](https://supermonster003.github.io/AutoJs6-Documentation/#/mail).
 
 ******
 
@@ -103,7 +103,7 @@
 - iCloud (`icloud`): Apple アカウントで App 用パスワードを生成します; POP3 サービスはありません.
 - Yahoo (`yahoo`) と Aliyun 個人メール (`aliyun`): アプリパスワードまたは認証コードを生成します; この 2 つのプリセットは公開ドキュメントに基づいており, プロジェクトにテストアカウントがないため未検証です.
 
-その他のサーバーでは `provider` を省略し, `imap` (または `pop3`) と `smtp` の `host`, `port`, `tls` (`ssl`, `starttls`, `none`) を指定します; プリセットの任意のフィールドも上書きできます. すべてのオプションは [MailAccountOptions](https://docs.autojs6.com/#/mailAccountOptionsType) を, 組み込みプリセットは `mail.providers.list()` を参照してください.
+その他のサーバーでは `provider` を省略し, `imap` (または `pop3`) と `smtp` の `host`, `port`, `tls` (`ssl`, `starttls`, `none`) を指定します; プリセットの任意のフィールドも上書きできます. すべてのオプションは [MailAccountOptions](https://supermonster003.github.io/AutoJs6-Documentation/#/mailAccountOptionsType) を, 組み込みプリセットは `mail.providers.list()` を参照してください.
 
 ******
 
@@ -335,7 +335,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - AutoJs6 プロジェクト: https://github.com/SuperMonster003/AutoJs6
-- AutoJs6 ドキュメント: https://docs.autojs6.com
-- メールモジュールのドキュメント: https://docs.autojs6.com/#/mail
+- AutoJs6 ドキュメント: https://supermonster003.github.io/AutoJs6-Documentation
+- メールモジュールのドキュメント: https://supermonster003.github.io/AutoJs6-Documentation/#/mail
 - Eclipse Angus Mail: https://eclipse-ee4j.github.io/angus-mail/
 - サードパーティ通知: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/blob/master/THIRD_PARTY_NOTICES.md
