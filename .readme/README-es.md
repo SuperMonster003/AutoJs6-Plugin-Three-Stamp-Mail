@@ -233,9 +233,12 @@ Los planes y el progreso del plugin se registran como una lista verificable en R
 
 #### v2.1.2
 
-_2026/12/01_
+_2026/12/03_
 
 - `Corrección` Cuando la apariencia del plugin no coincidía con la del sistema (por ejemplo, un sistema claro con el plugin siguiendo un AutoJs6 oscuro), un arranque en frío mostraba primero el modo y el idioma del sistema y luego saltaba a los del plugin. Ahora el plugin recuerda el último idioma, modo y color de tema de AutoJs6, así que la primera pantalla de un arranque en frío ya los usa; en Android 12 y posteriores además comunica su apariencia al sistema, así que desde el segundo inicio después de instalarlo la pantalla de inicio también la usa desde el principio (en Android 11 y anteriores la pantalla de inicio sigue al sistema)
+- `Corrección` Se añadieron los acentos que faltaban en el resto de los textos de la interfaz en francés y español
+- `Mejora` Se indicó en las instrucciones y el README que el inicio de sesión con Google solo funciona para los usuarios de prueba registrados para este proyecto en Google, y se recomienda una contraseña de aplicación o un token de acceso proporcionado por el script para otras cuentas de Gmail
+- `Mejora` Se reemplazaron los enlaces a autojs6.com por sus direcciones en GitHub (el dominio caduca en marzo de 2027)
 
 #### v2.1.1
 
