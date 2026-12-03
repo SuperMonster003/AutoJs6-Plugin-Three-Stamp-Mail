@@ -1,5 +1,7 @@
 # AutoJs6 3-Stamp Mail 插件 Roadmap
 
+> 本项目已于 2026-12 停止维护, 以下未勾选的条目没有实施.
+
 本文是 `AutoJs6-Plugin-Three-Stamp-Mail` (为脚本提供发信 / 收信 / 搜索 / 附件 / 新邮件监听能力, 脚本侧全局对象 `mail`) 的可执行状态表.
 以 2026-09-18 的宿主本地代码快照 (`AutoJs6 master@abf51bd51`, `VERSION_NAME=6.8.0`, `VERSION_BUILD=5281`),
 Eclipse Angus Mail `2.0.5` (Jakarta Mail API `2.1.x`), 平台版本插件 `1.8.2` 为起点, 每个条目均可独立 Check 并落地, 后续会话按阶段逐步推进.

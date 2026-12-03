@@ -70,7 +70,7 @@
 - 백그라운드 감시: 설정의 감시 페이지는 스크립트가 실행되지 않는 동안에도 포그라운드 서비스로 저장된 계정에 대한 IMAP IDLE 또는 폴링 연결을 유지하고, 새 메일을 모두 기록하며, 선택한 감시에 대해 AutoJs6 의 "메일 도착 시" 작업을 깨웁니다 (보낸 사람과 제목으로 필터 가능). 메일은 `engines.myEngine().execArgv.mail` 로 스크립트에 전달됩니다.
 - 제공자: Gmail, Outlook.com, Microsoft 365, QQ, 163, 126, iCloud, Yahoo, Sina, Aliyun 프리셋이 호스트, 포트, 암호화를 채워 주며, 다른 서버를 위해 어떤 필드든 재정의할 수 있습니다.
 - 인증: 비밀번호와 제공자 인증 코드, 또는 스크립트가 갱신 콜백과 함께 제공하는 XOAUTH2 액세스 토큰을 지원합니다.
-- 브라우저 로그인: Gmail, Outlook.com 또는 Microsoft 365 계정은 플러그인 설정에서 시스템 브라우저로 Google 또는 Microsoft 계정에 로그인하여 추가할 수 있습니다 (PKCE 를 사용하는 OAuth 2.0 인증 코드 흐름). 플러그인은 새로 고침 토큰을 기기 안에 암호화하여 보관하고 세션마다 액세스 토큰을 갱신하며 계정 페이지에 로그인 상태와 "다시 로그인" / "로그인 취소" 를 표시합니다. 스크립트는 계속 별칭으로 연결하며 토큰을 보지 않습니다.
+- 브라우저 로그인: Gmail, Outlook.com 또는 Microsoft 365 계정은 플러그인 설정에서 시스템 브라우저로 Google 또는 Microsoft 계정에 로그인하여 추가할 수 있습니다 (PKCE 를 사용하는 OAuth 2.0 인증 코드 흐름). 플러그인은 새로 고침 토큰을 기기 안에 암호화하여 보관하고 세션마다 액세스 토큰을 갱신하며 계정 페이지에 로그인 상태와 "다시 로그인" / "로그인 취소" 를 표시합니다. 스크립트는 계속 별칭으로 연결하며 토큰을 보지 않습니다. Google 계정의 브라우저 로그인은 이 프로젝트가 Google에 등록한 테스트 사용자만 쓸 수 있습니다. 다른 Gmail 계정은 앱 비밀번호를 쓰거나 스크립트에서 액세스 토큰을 제공하세요.
 - 설정에서 밝은색, 어두운색, 자동 (기본값) 또는 투명 배경 런처 아이콘을 선택합니다. 자동 색상과 투명도는 런처 지원에 따라 달라집니다.
 - 언어, 다크 모드, 테마 색상과 런처 아이콘 설정을 중립 배경, 테마를 따르는 컨트롤과 확인 대화상자로 통일했습니다. 기본 제공 색상이나 HEX/RGB 색상을 적용 전에 미리 볼 수 있으며 취소하면 저장된 설정이 유지됩니다.
 
@@ -82,7 +82,7 @@
 
 1. AutoJs6 빌드 5316 (6.8.0) 이상이 설치된 기기에 [Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/releases) 에서 플러그인 APK 를 설치합니다.
 2. AutoJs6 플러그인 센터를 열어 `3-Stamp Mail` 이 인식되는지 확인하고 활성화합니다.
-3. 계정을 준비합니다: 제공업체의 웹 설정에서 IMAP 또는 POP3 와 SMTP 를 켜고 인증 코드 (QQ, 163, 126, Sina) 또는 앱 비밀번호 (Gmail, iCloud, Yahoo) 를 얻습니다. 로그인 비밀번호 자체는 보통 허용되지 않습니다. Gmail, Outlook.com, Microsoft 365 계정은 대신 플러그인 설정에서 브라우저로 Google 또는 Microsoft 계정에 로그인하거나 (인증 방식에서 "Google / Microsoft 계정으로 로그인 (브라우저)" 선택), 다른 곳에서 얻은 OAuth 2.0 액세스 토큰을 줄 수 있습니다.
+3. 계정을 준비합니다: 제공업체의 웹 설정에서 IMAP 또는 POP3 와 SMTP 를 켜고 인증 코드 (QQ, 163, 126, Sina) 또는 앱 비밀번호 (Gmail, iCloud, Yahoo) 를 얻습니다. 로그인 비밀번호 자체는 보통 허용되지 않습니다. Gmail, Outlook.com, Microsoft 365 계정은 대신 플러그인 설정에서 브라우저로 Google 또는 Microsoft 계정에 로그인하거나 (인증 방식에서 "Google / Microsoft 계정으로 로그인 (브라우저)" 선택), 다른 곳에서 얻은 OAuth 2.0 액세스 토큰을 줄 수 있습니다. Google 계정의 브라우저 로그인은 이 프로젝트가 Google에 등록한 테스트 사용자만 쓸 수 있습니다.
 4. 스크립트에서 `mail.connect(...)`를 호출하거나, 플러그인 설정 페이지 (플러그인의 런처 아이콘 또는 AutoJs6 개발자 옵션 > 메일 계정 설정) 에 계정을 저장한 뒤 별칭으로 연결합니다.
 5. 스크립트를 상주시키지 않고 새 메일에 실행하려면: 플러그인의 감시 페이지 (설정 > 감시: 계정 별칭, 폴더, 모드, 필터) 에서 감시를 추가하고, 요청 시 알림을 허용한 뒤, AutoJs6 에서 작업을 만들고 (스크립트 길게 누르기 > 정시 작업 > 브로드캐스트로 실행 > 메일 도착 시) 감시를 선택합니다. 이 작업에는 메일 계약 버전 2 를 포함한 AutoJs6 빌드가 필요합니다.
 6. Node.js 및 Worker는 mail/autojs6:mail을, Bun은 별도 mail.control 권한으로 host.mail을 사용하며 호출은 Promise를 반환합니다. 독립 서명 패키지 앱은 org.autojs.plugin.mail.permission.RUNTIME을 통해 자체 계정 자격 증명을 전달해야 합니다. 저장된 계정 별칭, 계정 목록 및 백그라운드 감시는 동일 서명의 AutoJs6 호스트로 제한됩니다.
@@ -98,7 +98,7 @@
 - QQ 메일 (`qq`): 웹 계정 설정에서 IMAP/SMTP 서비스를 켜고 인증 코드를 생성하여 `password` 로 사용합니다.
 - 163 / 126 / yeah.net (`163`, `126`; yeah.net 은 `163` 프리셋에 호스트를 덮어써서 사용): 웹 설정의 POP3/SMTP/IMAP 페이지에서 서비스를 켜고 인증 코드를 생성합니다; POP3 는 별도로 켜야 하며, 그렇지 않으면 IMAP 과 SMTP 가 받아들이는 코드를 POP3 가 거부합니다. 서버는 모든 IMAP 연결이 먼저 `ID` 명령을 보내도록 요구하며 (아니면 `Unsafe Login` 으로 응답), 플러그인이 이를 자동으로 수행합니다.
 - Sina 메일 (`sina`): 웹 클라이언트 설정에서 IMAP/SMTP 서비스를 켜고 인증 코드를 사용합니다. 서버는 보낸 메일 사본을 보관하지 않고 (플러그인이 보낸 편지함에 추가), IMAP 을 통한 폴더 생성을 거부하며, 텍스트 검색은 플러그인이 클라이언트에서 수행합니다.
-- 가장 간단한 경로는 플러그인 설정 페이지의 브라우저 로그인 ("Google 계정으로 로그인 (브라우저)") 으로, 앱 비밀번호가 필요 없고 토큰이 자동으로 갱신됩니다. 그 밖의 방법: Gmail (`gmail`): 2 단계 인증을 켠 뒤 Google 계정에서 앱 비밀번호를 생성하여 `password` 로 쓰거나, `https://mail.google.com/` 범위의 OAuth 2.0 액세스 토큰 (`accessToken` 과 `tokenProvider`) 을 제공합니다; 폴더는 `[Gmail]` 네임스페이스에 있고 새 메일은 IDLE 로 푸시됩니다. 프로젝트는 토큰으로 실제 계정을 검증했습니다.
+- 플러그인 설정 페이지의 브라우저 로그인 ("Google 계정으로 로그인 (브라우저)") 은 이 프로젝트가 Google에 등록한 테스트 사용자만 쓸 수 있습니다. 프로젝트가 메일 권한에 대한 Google 심사를 통과하지 않아 다른 계정은 Google 로그인 페이지에서 거부됩니다. 대신 다음 방법을 쓰세요: Gmail (`gmail`): 2 단계 인증을 켠 뒤 Google 계정에서 앱 비밀번호를 생성하여 `password` 로 쓰거나, `https://mail.google.com/` 범위의 OAuth 2.0 액세스 토큰 (`accessToken` 과 `tokenProvider`) 을 제공합니다; 폴더는 `[Gmail]` 네임스페이스에 있고 새 메일은 IDLE 로 푸시됩니다. 프로젝트는 토큰으로 실제 계정을 검증했습니다.
 - 가장 간단한 경로는 플러그인 설정 페이지의 브라우저 로그인 ("Microsoft 계정으로 로그인 (브라우저)") 으로, 토큰의 획득과 갱신을 플러그인이 맡습니다. 그 밖의 방법: Outlook.com / Hotmail (`outlook`) 과 Microsoft 365 (`office365`): Microsoft 가 개인 계정의 기본 인증을 비활성화했으므로 앱 비밀번호는 IMAP, POP3, SMTP 모두에서 거부되며, `outlook` 프리셋은 OAuth 2.0 액세스 토큰 (`accessToken` 과 `tokenProvider`) 만 받아들입니다; 직장 또는 학교 계정 (`office365`) 은 비밀번호나 토큰을 쓸 수 있지만 테넌트 정책이 IMAP, POP3 또는 SMTP AUTH 를 비활성화할 수 있습니다. 토큰에는 `https://outlook.office.com/` 의 위임 범위 `IMAP.AccessAsUser.All`, `POP.AccessAsUser.All`, `SMTP.Send` 가 필요합니다 (프로젝트는 그런 토큰으로 개인 계정을 검증했습니다: IMAP, POP3, SMTP 와 IDLE 푸시); 일부 최근 개인 사서함은 Microsoft 가 SMTP AUTH 를 비활성화했으며 (`535 5.7.139`) 사용자 설정에 켜는 스위치가 없습니다.
 - iCloud (`icloud`): Apple 계정에서 앱 전용 비밀번호를 생성합니다; POP3 서비스가 없습니다.
 - Yahoo (`yahoo`) 와 Aliyun 개인 메일 (`aliyun`): 앱 비밀번호 또는 인증 코드를 생성합니다; 이 두 프리셋은 공개 문서를 따르며 프로젝트에 테스트 계정이 없어 검증되지 않았습니다.
@@ -221,7 +221,7 @@ minimum host build: 5316 (6.8.0)
 
 ******
 
-플러그인의 계획과 진행 상황은 ROADMAP.md에 체크 가능한 목록으로 관리되며, 단계별로 수락 기준과 증거 수준이 함께 기록됩니다. 체크되지 않은 항목은 현재 기능이 아니라 의도를 나타냅니다. Issues를 통한 논의를 환영합니다.
+플러그인의 계획과 진행 상황은 ROADMAP.md에 체크 가능한 목록으로 기록되어 있으며, 단계별로 수락 기준과 증거 수준이 붙어 있습니다. 체크되지 않은 항목은 구현되지 않았습니다.
 
 - [ROADMAP.md 보기](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/blob/master/ROADMAP.md)
 

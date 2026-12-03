@@ -10,7 +10,7 @@
 ### Funciones principales
 
 - **Enviar y gestionar**: envía correos con adjuntos, busca por asunto, fecha y otros criterios, lee el contenido, descarga adjuntos, marca mensajes como leídos y gestiona carpetas.
-- **Inicio de sesión en el navegador**: en cuentas de Gmail, Outlook.com y Microsoft 365, pon "Autenticación" en "Iniciar sesión con Google (navegador)" o "Iniciar sesión con Microsoft (navegador)", inicia sesión en el navegador y guarda; no hace falta código de autorización.
+- **Inicio de sesión en el navegador**: en cuentas de Gmail, Outlook.com y Microsoft 365, pon "Autenticación" en "Iniciar sesión con Google (navegador)" o "Iniciar sesión con Microsoft (navegador)", inicia sesión en el navegador y guarda; no hace falta código de autorización. El inicio de sesión con Google solo funciona para los usuarios de prueba registrados para este proyecto en Google; para otras cuentas de Gmail, usa una contraseña de aplicación o un token de acceso proporcionado por el script.
 - **Vigilancias en segundo plano**: en "Ajustes" > "Vigilancias en segundo plano", toca "Añadir vigilancia" y elige una cuenta y una carpeta; el plugin la mantiene conectada aunque no haya scripts en ejecución. Después, en AutoJs6, mantén pulsado un script, elige "Tarea programada" y, en "Tarea de difusión", "Al llegar un correo (vigilancia en segundo plano del plugin de correo)"; el script se ejecutará con cada correo nuevo.
 - **Cuentas seguras**: las contraseñas y los tokens se guardan cifrados en el plugin; los scripts se conectan por alias y nunca los ven.
 

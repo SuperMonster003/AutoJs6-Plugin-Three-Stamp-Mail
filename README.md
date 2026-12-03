@@ -70,7 +70,7 @@
 - 后台守望: 设置页的守望页面在没有脚本运行时以前台服务保持到已保存账户的 IMAP IDLE 或轮询连接, 记录每封新邮件, 并为所选守望唤醒 AutoJs6 的 "邮件到达时" 任务 (可按发件人与主题过滤), 邮件经 `engines.myEngine().execArgv.mail` 传入脚本.
 - 服务商: 内置 Gmail, Outlook.com, Microsoft 365, QQ, 163, 126, iCloud, Yahoo, Sina 和 Aliyun 预设, 自动填充主机, 端口与加密方式; 任何字段都可为其他服务器覆盖.
 - 认证: 密码与服务商授权码, 或由脚本提供并附带刷新回调的 XOAUTH2 访问令牌.
-- 浏览器登录: Gmail, Outlook.com 或 Microsoft 365 账户可以在插件设置页经系统浏览器以 Google 或 Microsoft 账号登录后添加 (OAuth 2.0 授权码流程 + PKCE); 插件把刷新令牌加密保存在本机, 每次会话前续期访问令牌, 并在账户页显示登录状态与 "重新登录" / "撤销登录" 操作. 脚本仍按别名连接, 不接触任何令牌.
+- 浏览器登录: Gmail, Outlook.com 或 Microsoft 365 账户可以在插件设置页经系统浏览器以 Google 或 Microsoft 账号登录后添加 (OAuth 2.0 授权码流程 + PKCE); 插件把刷新令牌加密保存在本机, 每次会话前续期访问令牌, 并在账户页显示登录状态与 "重新登录" / "撤销登录" 操作. 脚本仍按别名连接, 不接触任何令牌. Google 账号的浏览器登录只对本项目在 Google 登记的测试用户可用, 其他 Gmail 账户请使用应用专用密码或由脚本提供访问令牌.
 - 设置中可选择自适应亮色, 自适应暗色, 自动 (默认) 或透明背景启动器图标. 自动配色与透明效果取决于启动器支持.
 - 统一语言, 夜间模式, 主题色和启动器图标设置, 使用中性背景, 跟随主题的控件和确认对话框. 预设或 HEX/RGB 颜色可在应用前预览, 取消不会改动已保存设置.
 
@@ -82,7 +82,7 @@
 
 1. 在安装了 AutoJs6 构建 5316 (6.8.0) 或更高版本的设备上, 从 [Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/releases) 安装插件 APK.
 2. 打开 AutoJs6 插件中心, 确认 `3-Stamp Mail` 已被识别并启用它.
-3. 准备账户: 在服务商的网页设置中开启 IMAP 或 POP3 与 SMTP, 并取得授权码 (QQ, 163, 126, Sina) 或应用专用密码 (Gmail, iCloud, Yahoo); 登录密码本身通常不被接受. Gmail, Outlook.com 与 Microsoft 365 账户也可以在插件设置页经浏览器以 Google 或 Microsoft 账号登录 (认证方式选择 "使用 Google / Microsoft 账号登录 (浏览器)"), 或提供在别处取得的 OAuth 2.0 访问令牌.
+3. 准备账户: 在服务商的网页设置中开启 IMAP 或 POP3 与 SMTP, 并取得授权码 (QQ, 163, 126, Sina) 或应用专用密码 (Gmail, iCloud, Yahoo); 登录密码本身通常不被接受. Gmail, Outlook.com 与 Microsoft 365 账户也可以在插件设置页经浏览器以 Google 或 Microsoft 账号登录 (认证方式选择 "使用 Google / Microsoft 账号登录 (浏览器)"), 或提供在别处取得的 OAuth 2.0 访问令牌. Google 账号的浏览器登录只对本项目在 Google 登记的测试用户可用.
 4. 在脚本中调用 `mail.connect(...)`, 或在插件设置页 (插件的启动器图标, 或 AutoJs6 开发者选项 > 邮件账户设置) 保存账户后以别名连接.
 5. 要在新邮件到达时运行脚本而无需常驻脚本: 在插件的守望页面 (设置 > 守望: 账户别名, 文件夹, 模式, 过滤) 添加守望, 按提示允许通知, 然后在 AutoJs6 中创建任务 (长按脚本 > 定时任务 > 广播触发 > 邮件到达时) 并选择守望; 该任务需要携带邮件契约版本 2 的 AutoJs6 构建.
 6. Node.js 与 Worker 使用 mail/autojs6:mail, Bun 使用 host.mail 并单独授权 mail.control, 调用返回 Promise. 独立签名打包应用通过 org.autojs.plugin.mail.permission.RUNTIME 入口使用自行提供的账户凭据. 已保存账户的别名访问, 账户枚举和后台守望仍仅限同签名 AutoJs6 宿主.
@@ -98,7 +98,7 @@
 - QQ 邮箱 (`qq`): 在网页版的账户设置中开启 IMAP/SMTP 服务并生成授权码, 以授权码作为 `password`.
 - 163 / 126 / yeah.net (`163`, `126`; yeah.net 使用 `163` 预设并覆盖主机): 在网页版设置的 POP3/SMTP/IMAP 页开启服务并生成授权码; POP3 需要单独开启, 否则 IMAP 与 SMTP 接受的授权码会被 POP3 拒绝. 服务器要求每个 IMAP 连接先发送 `ID` 命令 (否则回答 `Unsafe Login`), 插件自动完成.
 - 新浪邮箱 (`sina`): 在网页版的客户端设置中开启 IMAP/SMTP 服务并使用授权码. 服务器不保存已发邮件副本 (插件追加到 `已发送`), 不允许经 IMAP 新建文件夹, 文本搜索由插件在客户端完成.
-- 最简单的路径是插件设置页的浏览器登录 ("使用 Google 账号登录 (浏览器)"), 无需应用专用密码且令牌自动续期. 其他方式: Gmail (`gmail`): 开启两步验证后在 Google 账号中生成应用专用密码作为 `password`, 或提供带 `https://mail.google.com/` 范围的 OAuth 2.0 访问令牌 (`accessToken` 与 `tokenProvider`); 文件夹位于 `[Gmail]` 命名空间, 新邮件由 IDLE 推送. 项目以令牌完成了真实账户核实.
+- 插件设置页的浏览器登录 ("使用 Google 账号登录 (浏览器)") 只对本项目在 Google 登记的测试用户可用: 项目没有通过 Google 对邮件权限的审核, 其他账户会在 Google 的登录页被拒绝. 建议改用以下方式: Gmail (`gmail`): 开启两步验证后在 Google 账号中生成应用专用密码作为 `password`, 或提供带 `https://mail.google.com/` 范围的 OAuth 2.0 访问令牌 (`accessToken` 与 `tokenProvider`); 文件夹位于 `[Gmail]` 命名空间, 新邮件由 IDLE 推送. 项目以令牌完成了真实账户核实.
 - 最简单的路径是插件设置页的浏览器登录 ("使用 Microsoft 账号登录 (浏览器)"), 由插件自行取得并续期令牌. 其他方式: Outlook.com / Hotmail (`outlook`) 与 Microsoft 365 (`office365`): 微软已关闭个人账户的基本认证, 应用密码在 IMAP, POP3 与 SMTP 上都会被拒绝, `outlook` 预设因此只接受 OAuth 2.0 访问令牌 (`accessToken` 与 `tokenProvider`); 工作或学校账户 (`office365`) 可用密码或令牌, 但租户策略可能禁用 IMAP, POP3 或 SMTP AUTH. 令牌需要 `https://outlook.office.com/` 的委托权限 `IMAP.AccessAsUser.All`, `POP.AccessAsUser.All` 与 `SMTP.Send` (项目已用这样的令牌核实一个个人账户: IMAP, POP3, SMTP 与 IDLE 推送); 部分较新的个人邮箱被微软禁用了 SMTP AUTH (`535 5.7.139`), 用户设置中没有开关.
 - iCloud (`icloud`): 在 Apple 账户中生成 App 专用密码; 没有 POP3 服务.
 - Yahoo (`yahoo`) 与阿里云个人邮箱 (`aliyun`): 生成应用密码或授权码; 这两个预设按公开文档编写, 项目没有可用的测试账户, 未经核实.
@@ -221,7 +221,7 @@ minimum host build: 5316 (6.8.0)
 
 ******
 
-插件的规划与进度以可勾选清单的形式维护在 ROADMAP.md 中, 按阶段组织并附有验收条件与证据等级. 未勾选条目表达的是意图而非当前能力; 欢迎通过 Issues 讨论.
+插件的规划与进度以可勾选清单的形式记录在 ROADMAP.md 中, 按阶段组织并附有验收条件与证据等级. 未勾选的条目没有实施.
 
 - [查看 ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/blob/master/ROADMAP.md)
 

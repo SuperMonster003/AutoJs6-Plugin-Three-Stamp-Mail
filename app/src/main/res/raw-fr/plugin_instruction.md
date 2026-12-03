@@ -10,7 +10,7 @@
 ### Fonctionnalités principales
 
 - **Envoi et gestion**: envoyez des courriels avec pièces jointes, recherchez par objet, date et autres critères, lisez le contenu, téléchargez les pièces jointes, marquez les messages comme lus et gérez les dossiers.
-- **Connexion par le navigateur**: pour les comptes Gmail, Outlook.com et Microsoft 365, réglez "Authentification" sur "Se connecter avec Google (navigateur)" ou "Se connecter avec Microsoft (navigateur)", connectez-vous dans le navigateur puis enregistrez; aucun code d'autorisation n'est nécessaire.
+- **Connexion par le navigateur**: pour les comptes Gmail, Outlook.com et Microsoft 365, réglez "Authentification" sur "Se connecter avec Google (navigateur)" ou "Se connecter avec Microsoft (navigateur)", connectez-vous dans le navigateur puis enregistrez; aucun code d'autorisation n'est nécessaire. La connexion avec Google n'est possible que pour les utilisateurs de test enregistrés pour ce projet chez Google; pour les autres comptes Gmail, utilisez un mot de passe d'application ou un jeton d'accès fourni par le script.
 - **Veilles en arrière-plan**: dans "Paramètres" > "Veilles en arrière-plan", appuyez sur "Ajouter une veille" et choisissez un compte et un dossier; le plugin le garde connecté même sans script en cours. Ensuite, dans AutoJs6, appuyez longuement sur un script, choisissez "Tâche planifiée" puis, sous "Tâche de diffusion", "À l'arrivée d'un courriel (surveillance en arrière-plan du plugin de messagerie)"; le script s'exécute alors à chaque nouveau courriel.
 - **Sécurité des comptes**: les mots de passe et les jetons sont chiffrés dans le plugin; les scripts se connectent par alias et ne les voient jamais.
 

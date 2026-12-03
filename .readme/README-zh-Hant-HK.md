@@ -70,7 +70,7 @@
 - 後台守望: 設定頁的守望頁面在沒有腳本運行時以前台服務保持到已儲存帳戶的 IMAP IDLE 或輪詢連接, 記錄每封新郵件, 並為所選守望喚醒 AutoJs6 的 "郵件到達時" 任務 (可按寄件人與主旨過濾), 郵件經 `engines.myEngine().execArgv.mail` 傳入腳本.
 - 服務商: 內建 Gmail, Outlook.com, Microsoft 365, QQ, 163, 126, iCloud, Yahoo, Sina 和 Aliyun 預設, 自動填入主機, 連接埠與加密方式; 任何欄位都可為其他伺服器覆蓋.
 - 認證: 密碼與服務商授權碼, 或由腳本提供並附帶重新整理回呼的 XOAUTH2 存取權杖.
-- 瀏覽器登入: Gmail, Outlook.com 或 Microsoft 365 帳戶可以在外掛設定頁經系統瀏覽器以 Google 或 Microsoft 帳號登入後新增 (OAuth 2.0 授權碼流程 + PKCE); 外掛把重新整理權杖加密儲存在本機, 每次會話前續期存取權杖, 並在帳戶頁顯示登入狀態與 "重新登入" / "撤銷登入" 操作. 指令碼仍按別名連接, 不接觸任何權杖.
+- 瀏覽器登入: Gmail, Outlook.com 或 Microsoft 365 帳戶可以在外掛設定頁經系統瀏覽器以 Google 或 Microsoft 帳號登入後新增 (OAuth 2.0 授權碼流程 + PKCE); 外掛把重新整理權杖加密儲存在本機, 每次會話前續期存取權杖, 並在帳戶頁顯示登入狀態與 "重新登入" / "撤銷登入" 操作. 指令碼仍按別名連接, 不接觸任何權杖. Google 帳號的瀏覽器登入只對本項目在 Google 登記的測試用戶可用, 其他 Gmail 帳戶請使用應用程式專用密碼或由指令碼提供存取權杖.
 - 設定中可選擇自適應亮色, 自適應暗色, 自動 (預設) 或透明背景啟動器圖示. 自動配色與透明效果取決於啟動器支援.
 - 統一語言, 夜間模式, 主題色和啟動器圖示設定, 使用中性背景, 跟隨主題的控制項和確認對話框. 預設或 HEX/RGB 顏色可在套用前預覽, 取消不會改動已儲存設定.
 
@@ -82,7 +82,7 @@
 
 1. 在安裝了 AutoJs6 組建 5316 (6.8.0) 或更高版本的裝置上, 從 [Releases](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/releases) 安裝插件 APK.
 2. 開啟 AutoJs6 插件中心, 確認 `3-Stamp Mail` 已被識別並啟用它.
-3. 準備帳戶: 在服務商的網頁設定中開啟 IMAP 或 POP3 與 SMTP, 並取得授權碼 (QQ, 163, 126, Sina) 或應用程式專用密碼 (Gmail, iCloud, Yahoo); 登入密碼本身通常不被接受. Gmail, Outlook.com 與 Microsoft 365 帳戶也可以在外掛設定頁經瀏覽器以 Google 或 Microsoft 帳號登入 (驗證方式選擇 "使用 Google / Microsoft 帳號登入 (瀏覽器)"), 或提供在別處取得的 OAuth 2.0 存取權杖.
+3. 準備帳戶: 在服務商的網頁設定中開啟 IMAP 或 POP3 與 SMTP, 並取得授權碼 (QQ, 163, 126, Sina) 或應用程式專用密碼 (Gmail, iCloud, Yahoo); 登入密碼本身通常不被接受. Gmail, Outlook.com 與 Microsoft 365 帳戶也可以在外掛設定頁經瀏覽器以 Google 或 Microsoft 帳號登入 (驗證方式選擇 "使用 Google / Microsoft 帳號登入 (瀏覽器)"), 或提供在別處取得的 OAuth 2.0 存取權杖. Google 帳號的瀏覽器登入只對本項目在 Google 登記的測試用戶可用.
 4. 在腳本中呼叫 `mail.connect(...)`, 或在插件設定頁 (插件的啟動器圖示, 或 AutoJs6 開發者選項 > 電郵帳戶設定) 儲存帳戶後以別名連線.
 5. 要在新郵件到達時運行腳本而無需常駐腳本: 在插件的守望頁面 (設定 > 守望: 帳戶別名, 資料夾, 模式, 過濾) 新增守望, 按提示允許通知, 然後在 AutoJs6 中建立任務 (長按腳本 > 定時任務 > 廣播觸發 > 郵件到達時) 並選擇守望; 該任務需要攜帶郵件契約版本 2 的 AutoJs6 構建.
 6. Node.js 與 Worker 使用 mail/autojs6:mail, Bun 使用 host.mail 並單獨授權 mail.control, 呼叫傳回 Promise. 獨立簽章打包應用程式透過 org.autojs.plugin.mail.permission.RUNTIME 入口使用自行提供的帳戶憑證. 已儲存帳戶的別名存取, 帳戶列舉和背景守望仍僅限同簽章 AutoJs6 宿主.
@@ -98,7 +98,7 @@
 - QQ 郵箱 (`qq`): 在網頁版的帳戶設定中開啟 IMAP/SMTP 服務並產生授權碼, 以授權碼作為 `password`.
 - 163 / 126 / yeah.net (`163`, `126`; yeah.net 使用 `163` 預設並覆蓋主機): 在網頁版設定的 POP3/SMTP/IMAP 頁開啟服務並產生授權碼; POP3 需要單獨開啟, 否則 IMAP 與 SMTP 接受的授權碼會被 POP3 拒絕. 伺服器要求每個 IMAP 連線先發送 `ID` 命令 (否則回答 `Unsafe Login`), 插件自動完成.
 - 新浪郵箱 (`sina`): 在網頁版的客戶端設定中開啟 IMAP/SMTP 服務並使用授權碼. 伺服器不儲存已寄郵件副本 (插件追加到 `已发送`), 不允許經 IMAP 新建資料夾, 文字搜尋由插件在客戶端完成.
-- 最簡單的路徑是外掛設定頁的瀏覽器登入 ("使用 Google 帳號登入 (瀏覽器)"), 無需應用程式專用密碼且權杖自動續期. 其他方式: Gmail (`gmail`): 開啟兩步驟驗證後在 Google 帳戶中產生應用程式專用密碼作為 `password`, 或提供帶 `https://mail.google.com/` 範圍的 OAuth 2.0 存取權杖 (`accessToken` 與 `tokenProvider`); 資料夾位於 `[Gmail]` 命名空間, 新郵件由 IDLE 推送. 專案以權杖完成了真實帳戶核實.
+- 外掛設定頁的瀏覽器登入 ("使用 Google 帳號登入 (瀏覽器)") 只對本項目在 Google 登記的測試用戶可用: 項目沒有通過 Google 對郵件權限的審核, 其他帳戶會在 Google 的登入頁被拒絕. 建議改用以下方式: Gmail (`gmail`): 開啟兩步驟驗證後在 Google 帳戶中產生應用程式專用密碼作為 `password`, 或提供帶 `https://mail.google.com/` 範圍的 OAuth 2.0 存取權杖 (`accessToken` 與 `tokenProvider`); 資料夾位於 `[Gmail]` 命名空間, 新郵件由 IDLE 推送. 專案以權杖完成了真實帳戶核實.
 - 最簡單的路徑是外掛設定頁的瀏覽器登入 ("使用 Microsoft 帳號登入 (瀏覽器)"), 由外掛自行取得並續期權杖. 其他方式: Outlook.com / Hotmail (`outlook`) 與 Microsoft 365 (`office365`): 微軟已關閉個人帳戶的基本驗證, 應用程式密碼在 IMAP, POP3 與 SMTP 上都會被拒絕, `outlook` 預設因此只接受 OAuth 2.0 存取權杖 (`accessToken` 與 `tokenProvider`); 工作或學校帳戶 (`office365`) 可用密碼或權杖, 但租戶政策可能停用 IMAP, POP3 或 SMTP AUTH. 權杖需要 `https://outlook.office.com/` 的委派權限 `IMAP.AccessAsUser.All`, `POP.AccessAsUser.All` 與 `SMTP.Send` (專案已用這樣的權杖核實一個個人帳戶: IMAP, POP3, SMTP 與 IDLE 推送); 部分較新的個人郵箱被微軟停用了 SMTP AUTH (`535 5.7.139`), 使用者設定中沒有開關.
 - iCloud (`icloud`): 在 Apple 帳戶中產生 App 專用密碼; 沒有 POP3 服務.
 - Yahoo (`yahoo`) 與阿里雲個人郵箱 (`aliyun`): 產生應用程式密碼或授權碼; 這兩個預設按公開文件編寫, 專案沒有可用的測試帳戶, 未經核實.
@@ -221,7 +221,7 @@ minimum host build: 5316 (6.8.0)
 
 ******
 
-外掛的規劃與進度以可勾選清單的形式維護在 ROADMAP.md 中, 按階段組織並附有驗收條件與證據等級. 未勾選條目表達的是意圖而非目前能力; 歡迎透過 Issues 討論.
+外掛的規劃與進度以可勾選清單的形式記錄在 ROADMAP.md 中, 按階段組織並附有驗收條件與證據等級. 未勾選的條目沒有實施.
 
 - [檢視 ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Stamp-Mail/blob/master/ROADMAP.md)
 

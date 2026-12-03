@@ -10,7 +10,7 @@
 ### Main features
 
 - **Send and manage mail**: send messages with attachments, search by subject, date and more, read bodies, download attachments, mark messages as read and manage folders.
-- **Browser sign-in**: for Gmail, Outlook.com and Microsoft 365 accounts, set "Authentication" to "Sign in with Google (browser)" or "Sign in with Microsoft (browser)", sign in in the browser and save; no authorization code is needed.
+- **Browser sign-in**: for Gmail, Outlook.com and Microsoft 365 accounts, set "Authentication" to "Sign in with Google (browser)" or "Sign in with Microsoft (browser)", sign in in the browser and save; no authorization code is needed. Sign in with Google only works for the test users registered for this project at Google; for other Gmail accounts, use an app password or an access token provided by the script.
 - **Background watches**: in "Settings" > "Background watches", tap "Add watch" and pick an account and a folder, and the plugin keeps it connected while no script is running. Then long-press a script in AutoJs6, choose "Timed task", and under "Broadcast task" pick "On mail arrived (mail plugin background watch)"; the script then runs for every new message.
 - **Account safety**: passwords and tokens are stored encrypted in the plugin; scripts connect by alias and never see them.
 
